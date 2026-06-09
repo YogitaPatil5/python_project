@@ -1,0 +1,619 @@
+-- LINUX COMMANDS. (TO CREATE A FOLDER)
+$pwd  -- Present working directory
+$mkdir <directory/folder name> -- Create a new folder in desktop 
+$ls  -- the list of files that are present working directory
+$cd <directory/folder name> -- to change the directory/ to go to that particular directory
+$cd .. -- it will go to the previous directory
+$touch <file name> -- we are creating the file in that directory
+$nano <file name> -- to open the file as well as we can write the code/info
+$cat <file name> -- it will show the input in that file.
+
+-- GIT COMMANDS.
+$git status -- to check the status.
+$git init -- to initialize the empty repository
+$git add . -- to add all the files to the local repositories.
+$git add <file name> -- to add specific single file to the local repository.
+$git config user.name "NAME"  
+$git config user.email "EMAIL" -- TO CONFIGURE BOTH NAME AND EMAIL 
+$git commit -m "commit message"(like version1/2) -- for commiting files to the local repo.
+$git log -- to check the logs of commits (commit-id,name,email-id,time,commit message).
+
+-- PUSH TO YOU GITHUB.
+$git remote add origin <url> -- giving connection from your local repository to your github
+$git push -u origin master   -- pushing the file to your github(check wether it is in master node or main node
+
+-- IF YOU ARE CREATING AND PUSHING MORE VERSIONS FOLLOW THESE CODES.
+$nano <file name>
+$cat <file name>
+$git add <file name>
+$git "commit message"
+$git log
+$git push -u origin master
+
+--IF YOU WANT TO CHANGE THE VERSION THAT YOU NEED FOLLOW THESE CODES.
+$git checkout <copy & paste the version's id here> -- now it will switch to that version
+$nano <file name> -- to check the version
+$git log -- this will also help to check the current version
+$git checkout master -- it will help you to get back to the original version
+
+--TO CREATE THE TAGS FOR VERSIONS.
+$git tag -- give you list of all tags
+$git tag <tag name> -- it will help you create a lightweight tag
+$git tag -a <tag name> -m "<tag message>" -- this will create the annotated tag.
+$git show <tag name> -- view the tag details
+$git push origin <tag name> -- pushing the tag to the server
+$git push origin --tags -- push all tags  
+$git tag -d <tag name> -- delete tag locally
+$git push origin --delete <tag name> -- delete a tag from the remote
+
+-- TO CREATE A BRANCH IN VERSION.
+$git branch <branch name> -- this will create just create a new branch.
+$git checkout <branch name> -- takes to that particular branch
+$git checkout -b <branch name> -- it will create the branch as well as it will take you to that particular branch.
+$touch <branch file name with its extension> -- to create a new file in the branch
+$nano <branch file name with its extension> -- to open that file
+$cat <branch file name with its extension> (optional)
+$git status
+-- PUSH THAT BRANCH TO YOUR GITHUB REPOSITORY.
+$git add . -- it will add the branch to the local repository
+$git commit -m "commit message"
+$git push -u origin <branch name>
+$git checkout master -- to comeback to the master node
+$git merge <branch name> -- to comeback to the master node
+
+-- STEPS TO PULL A CODE FROM A REPOSITORY.
+$cd
+$git remote add origin "<url>"
+$git pull origin main/master/branch name
+$git status
+
+-- CLONING THE REPOSITORY.
+$git clone <url>
+
+-- FOR FORKING THERE IS A OPTION IN GITHUB ITSELF.
+
+
+# Git Version Control, Tags, Branching and Pull Commands
+
+## 1. View Previous Versions (Commits)
+
+### Step 1: View Commit History
+
+**Syntax**
+
+```bash
+git log
+```
+
+**Example**
+
+```bash
+git log
+```
+
+**Explanation**
+
+* Displays all commits made in the repository.
+* Shows Commit ID, Author, Date, and Commit Message.
+* Commit ID is required to switch to a previous version.
+
+---
+
+### Step 2: Switch to a Specific Version
+
+**Syntax**
+
+```bash
+git checkout <commit-id>
+```
+
+**Example**
+
+```bash
+git checkout a1b2c3d
+```
+
+**Explanation**
+
+* Moves your repository to the selected commit version.
+* Useful for viewing old code or debugging.
+
+---
+
+### Step 3: View File Content
+
+**Syntax**
+
+```bash
+nano <file-name>
+```
+
+**Example**
+
+```bash
+nano app.py
+```
+
+**Explanation**
+
+* Opens the file to inspect its contents in that version.
+
+Alternative:
+
+```bash
+cat app.py
+```
+
+* Displays file content directly in the terminal.
+
+---
+
+### Step 4: Return to Latest Version
+
+**Syntax**
+
+```bash
+git checkout main
+```
+
+**Example**
+
+```bash
+git checkout main
+```
+
+**Explanation**
+
+* Returns to the latest version on the main branch.
+
+=================================================
+
+## 2. Git Tags (Version Labels)
+
+Tags are used to mark important versions such as:
+
+* v1.0
+* v2.0
+* Release-2026
+
+---
+
+### List All Tags
+
+**Syntax**
+
+```bash
+git tag
+```
+
+**Explanation**
+
+* Displays all tags available in the repository.
+
+---
+
+### Create a Lightweight Tag
+
+**Syntax**
+
+```bash
+git tag <tag-name>
+```
+
+**Example**
+
+```bash
+git tag v1.0
+```
+
+**Explanation**
+
+* Creates a simple tag pointing to the current commit.
+
+---
+
+### Create an Annotated Tag
+
+**Syntax**
+
+```bash
+git tag -a <tag-name> -m "<message>"
+```
+
+**Example**
+
+```bash
+git tag -a v1.0 -m "First Stable Release"
+```
+
+**Explanation**
+
+* Creates a tag with author information and description.
+* Recommended for production releases.
+
+---
+
+### View Tag Details
+
+**Syntax**
+
+```bash
+git show <tag-name>
+```
+
+**Example**
+
+```bash
+git show v1.0
+```
+
+**Explanation**
+
+* Displays detailed information about the tag.
+
+---
+
+### Push a Specific Tag
+
+**Syntax**
+
+```bash
+git push origin <tag-name>
+```
+
+**Example**
+
+```bash
+git push origin v1.0
+```
+
+**Explanation**
+
+* Uploads the selected tag to GitHub.
+
+---
+
+### Push All Tags
+
+**Syntax**
+
+```bash
+git push origin --tags
+```
+
+**Explanation**
+
+* Uploads all local tags to GitHub.
+
+---
+
+### Delete Local Tag
+
+**Syntax**
+
+```bash
+git tag -d <tag-name>
+```
+
+**Example**
+
+```bash
+git tag -d v1.0
+```
+
+**Explanation**
+
+* Removes the tag from your local machine.
+
+---
+
+### Delete Remote Tag
+
+**Syntax**
+
+```bash
+git push origin --delete <tag-name>
+```
+
+**Example**
+
+```bash
+git push origin --delete v1.0
+```
+
+**Explanation**
+
+* Removes the tag from GitHub.
+
+=================================================
+
+## 3. Branching
+
+A branch allows developers to work on features independently without affecting the main code.
+
+---
+
+### View Existing Branches
+
+**Syntax**
+
+```bash
+git branch
+```
+
+**Explanation**
+
+* Displays all local branches.
+* The current branch is marked with *.
+
+---
+
+### Create a New Branch
+
+**Syntax**
+
+```bash
+git branch <branch-name>
+```
+
+**Example**
+
+```bash
+git branch feature-login
+```
+
+**Explanation**
+
+* Creates a new branch.
+* Does not switch to it automatically.
+
+---
+
+### Switch to a Branch
+
+**Syntax**
+
+```bash
+git checkout <branch-name>
+```
+
+**Example**
+
+```bash
+git checkout feature-login
+```
+
+**Explanation**
+
+* Moves to the specified branch.
+
+---
+
+### Create and Switch in One Command
+
+**Syntax**
+
+```bash
+git checkout -b <branch-name>
+```
+
+**Example**
+
+```bash
+git checkout -b feature-login
+```
+
+**Explanation**
+
+* Creates a new branch.
+* Immediately switches to it.
+
+---
+
+### Create a New File
+
+**Syntax**
+
+```bash
+touch <file-name>
+```
+
+**Example**
+
+```bash
+touch login.py
+```
+
+---
+
+### Edit the File
+
+**Syntax**
+
+```bash
+nano <file-name>
+```
+
+**Example**
+
+```bash
+nano login.py
+```
+
+---
+
+### Check File Content
+
+**Syntax**
+
+```bash
+cat <file-name>
+```
+
+**Example**
+
+```bash
+cat login.py
+```
+
+---
+
+### Check Status
+
+**Syntax**
+
+```bash
+git status
+```
+
+**Explanation**
+
+* Displays modified, staged and untracked files.
+
+=================================================
+
+## 4. Push Branch to GitHub
+
+### Add Changes
+
+```bash
+git add .
+```
+
+### Commit Changes
+
+```bash
+git commit -m "Added login functionality"
+```
+
+### Push Branch
+
+**Syntax**
+
+```bash
+git push -u origin <branch-name>
+```
+
+**Example**
+
+```bash
+git push -u origin feature-login
+```
+
+**Explanation**
+
+* Uploads the branch to GitHub.
+* Sets upstream tracking.
+
+=================================================
+
+## 5. Merge Branch into Main
+
+### Switch to Main Branch
+
+```bash
+git checkout main
+```
+
+### Merge Branch
+
+**Syntax**
+
+```bash
+git merge <branch-name>
+```
+
+**Example**
+
+```bash
+git merge feature-login
+```
+
+**Explanation**
+
+* Combines branch changes into main.
+
+=================================================
+
+## 6. Pull Latest Code from GitHub
+
+### If Repository is Already Connected
+
+**Syntax**
+
+```bash
+git pull --rebase origin main
+```
+
+**Example**
+
+```bash
+git pull --rebase origin main
+```
+
+**Explanation**
+
+* Downloads latest code from GitHub.
+* Reapplies your local changes on top.
+* Keeps history cleaner than a merge.
+
+---
+
+### Check Status
+
+```bash
+git status
+```
+
+=================================================
+
+## 7. Clone an Existing Repository
+
+### Clone Repository
+
+**Syntax**
+
+```bash
+git clone <repository-url>
+```
+
+**Example**
+
+```bash
+git clone https://github.com/username/project.git
+```
+
+**Explanation**
+
+* Downloads the repository from GitHub.
+* Creates a local copy on your machine.
+
+---
+
+### Move into Repository
+
+```bash
+cd project
+```
+
+=================================================
+
+## 8. Forking
+
+Forking is done directly from GitHub.
+
+Steps:
+
+1. Open the repository on GitHub.
+2. Click the Fork button.
+3. GitHub creates a copy under your account.
+4. Clone your forked repository locally.
+
+Example:
+
+```bash
+git clone https://github.com/your-username/project.git
+```
+
+
+
